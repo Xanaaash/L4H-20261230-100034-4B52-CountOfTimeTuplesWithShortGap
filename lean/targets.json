@@ -9,5 +9,33 @@
   "harness_revision": "2013bfc6f06d0a547d796402183209880f496026",
   "repository": "lean4human/L4H-20261230-100034-4B52-CountOfTimeTuplesWithShortGap",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "state": "preparing",
+      "target_digest": "e89dcf185f3eab65971a206dbf89462ad789e0ea218d53f01a81a3284829af24",
+      "source": {
+        "revision": "08ca2d03f12aa645a2b956c0191e692f67cf1b1e",
+        "path": "README.md",
+        "sha256": "5b8ca9f05a967fcecd2aea414522b6abff71bdf09307e49071e3c086e9519572",
+        "authors": [
+          "Weiming Kong"
+        ],
+        "locator": "Section 3 Quantitative inclusion-exclusion, page 3, proof of Lemma 2, display after A union bound gives, bounding the number of bad time tuples",
+        "prior_credit": "Weiming Kong states and proves this result in the cited preprint. The preprint discloses that the argument was developed with AI research agents and has not been peer reviewed."
+      },
+      "reading": {
+        "en": {
+          "statement": "Let $n$, $r$ and $h$ be nonnegative integers with $r\\ge1$. A time tuple is a choice of integers $1\\le t_1<\\dots<t_r<n$, and its $r+1$ gaps are $t_1,\\ t_2-t_1,\\ \\dots,\\ t_r-t_{r-1},\\ n-t_r$. Call the tuple bad when some gap is smaller than $h$. Then the number of bad tuples is at most $$(r+1)\\sum_{\\delta=1}^{h-1}\\binom{n-\\delta-1}{r-1}\\le\\frac{(r+1)\\,r\\,h\\,n^{r-1}}{r!},$$ where a term with $\\delta\\ge n$ counts as zero.",
+          "title": "Counting time tuples with a short gap",
+          "value": "The count shows that time tuples with a short gap are rarer than all tuples by a factor of about the gap length over the order. It is the combinatorial half of the error analysis and involves no group or probability."
+        },
+        "zh": {
+          "statement": "设 $n$、$r$、$h$ 为非负整数且 $r\\ge1$。时刻组指一组整数 $1\\le t_1<\\dots<t_r<n$，它的 $r+1$ 个间隔为 $t_1,\\ t_2-t_1,\\ \\dots,\\ t_r-t_{r-1},\\ n-t_r$。若某个间隔小于 $h$，称该时刻组为坏的。则坏时刻组的个数至多为 $$(r+1)\\sum_{\\delta=1}^{h-1}\\binom{n-\\delta-1}{r-1}\\le\\frac{(r+1)\\,r\\,h\\,n^{r-1}}{r!},$$ 其中 $\\delta\\ge n$ 的项记为零。",
+          "title": "含短间隔的时刻组的计数上界",
+          "value": "这一计数说明含短间隔的时刻组在全部时刻组中所占比例约为间隔长度与阶之比。它是误差分析中纯组合的一半，不涉及群和概率。"
+        }
+      }
+    }
+  }
 }
