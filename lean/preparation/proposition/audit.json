@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "When the threshold is zero or one there is no positive short gap. When the rank exceeds the number of interior times there are no tuples. At order four and threshold two, the outer cuts at one and three are bad.",
+      "clause": "good",
+      "conclusion": "This matches having at least one bad gap, including either gap incident to an endpoint.",
+      "definitions": "After inserting both endpoints, any positive pair distance below the threshold contains at least one consecutive gap below it. The reverse holds by taking the adjacent pair.",
+      "dependencies": "Time tuples correspond bijectively to positive compositions. A union bound over the gap index and value, followed by the elementary factorial bound for a binomial coefficient, proves both inequalities.",
+      "hypotheses": "The rank is positive, the total order and threshold are natural numbers, and valid cut times are strictly interior and distinct. Infeasible gap assignments contribute zero.",
+      "nonvacuity": "At order four and rank one there are three valid cuts and two bad ones for threshold two. In that case the first upper bound counts exactly two.",
+      "quantifiers": "The bad set ranges over subsets of exactly the chosen rank from the strict interior times.",
+      "scope_and_credit": "Both bounds are stated in Kong's proof of Lemma 2. They are independent of the group and compared separately with the printed display.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When the threshold is zero or one there is no positive short gap. When the rank exceeds the number of interior times there are no tuples. At order four and threshold two, the outer cuts at one and three are bad.",
+      "clause": "gap",
+      "conclusion": "Every bad tuple is covered by a choice of an offending gap index and positive size.",
+      "definitions": "The finite integer interval is empty when the threshold is zero or one. A gap cannot have zero size in a positive composition.",
+      "dependencies": "Time tuples correspond bijectively to positive compositions. A union bound over the gap index and value, followed by the elementary factorial bound for a binomial coefficient, proves both inequalities.",
+      "hypotheses": "The rank is positive, the total order and threshold are natural numbers, and valid cut times are strictly interior and distinct. Infeasible gap assignments contribute zero.",
+      "nonvacuity": "At order four and rank one there are three valid cuts and two bad ones for threshold two. In that case the first upper bound counts exactly two.",
+      "quantifiers": "For each fixed gap position the possible offending values range from one through one less than the threshold.",
+      "scope_and_credit": "Both bounds are stated in Kong's proof of Lemma 2. They are independent of the group and compared separately with the printed display.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When the threshold is zero or one there is no positive short gap. When the rank exceeds the number of interior times there are no tuples. At order four and threshold two, the outer cuts at one and three are bad.",
+      "clause": "choices",
+      "conclusion": "If the fixed gap uses the full order or more, the other positive gaps cannot fit, and the summand is zero.",
+      "definitions": "For composition of the remaining total into the rank many positive parts, placing dividers gives the displayed binomial coefficient.",
+      "dependencies": "Time tuples correspond bijectively to positive compositions. A union bound over the gap index and value, followed by the elementary factorial bound for a binomial coefficient, proves both inequalities.",
+      "hypotheses": "The rank is positive, the total order and threshold are natural numbers, and valid cut times are strictly interior and distinct. Infeasible gap assignments contribute zero.",
+      "nonvacuity": "At order four and rank one there are three valid cuts and two bad ones for threshold two. In that case the first upper bound counts exactly two.",
+      "quantifiers": "For each fixed gap size below the order, the other positive gaps partition the remaining amount.",
+      "scope_and_credit": "Both bounds are stated in Kong's proof of Lemma 2. They are independent of the group and compared separately with the printed display.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When the threshold is zero or one there is no positive short gap. When the rank exceeds the number of interior times there are no tuples. At order four and threshold two, the outer cuts at one and three are bad.",
+      "clause": "union",
+      "conclusion": "Summing the binomial count over all gap positions and sizes is an upper bound despite duplicate coverage.",
+      "definitions": "The first comparison uses the count of the filtered finite set, so it counts each tuple once on the left.",
+      "dependencies": "Time tuples correspond bijectively to positive compositions. A union bound over the gap index and value, followed by the elementary factorial bound for a binomial coefficient, proves both inequalities.",
+      "hypotheses": "The rank is positive, the total order and threshold are natural numbers, and valid cut times are strictly interior and distinct. Infeasible gap assignments contribute zero.",
+      "nonvacuity": "At order four and rank one there are three valid cuts and two bad ones for threshold two. In that case the first upper bound counts exactly two.",
+      "quantifiers": "The union runs over the rank plus one gap positions, even when a tuple violates several gap conditions.",
+      "scope_and_credit": "Both bounds are stated in Kong's proof of Lemma 2. They are independent of the group and compared separately with the printed display.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When the threshold is zero or one there is no positive short gap. When the rank exceeds the number of interior times there are no tuples. At order four and threshold two, the outer cuts at one and three are bad.",
+      "clause": "closed",
+      "conclusion": "Multiplying by the number of gap positions and rewriting the reciprocal factorial produces the printed closed form.",
+      "definitions": "The binomial coefficient is bounded by the order to the previous rank divided by the factorial of the previous rank, and there are at most threshold many terms.",
+      "dependencies": "Time tuples correspond bijectively to positive compositions. A union bound over the gap index and value, followed by the elementary factorial bound for a binomial coefficient, proves both inequalities.",
+      "hypotheses": "The rank is positive, the total order and threshold are natural numbers, and valid cut times are strictly interior and distinct. Infeasible gap assignments contribute zero.",
+      "nonvacuity": "At order four and rank one there are three valid cuts and two bad ones for threshold two. In that case the first upper bound counts exactly two.",
+      "quantifiers": "For every positive rank the denominator factorial is nonzero and the simplified bound is a real inequality.",
+      "scope_and_credit": "Both bounds are stated in Kong's proof of Lemma 2. They are independent of the group and compared separately with the printed display.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When the threshold is zero or one there is no positive short gap. When the rank exceeds the number of interior times there are no tuples. At order four and threshold two, the outer cuts at one and three are bad.",
+      "clause": "one",
+      "conclusion": "Both bounds remain valid at rank one, including when the threshold exceeds the order.",
+      "definitions": "The binomial coefficient at lower index zero is one on a feasible remaining amount. The explicit gap guard handles infeasibility.",
+      "dependencies": "Time tuples correspond bijectively to positive compositions. A union bound over the gap index and value, followed by the elementary factorial bound for a binomial coefficient, proves both inequalities.",
+      "hypotheses": "The rank is positive, the total order and threshold are natural numbers, and valid cut times are strictly interior and distinct. Infeasible gap assignments contribute zero.",
+      "nonvacuity": "At order four and rank one there are three valid cuts and two bad ones for threshold two. In that case the first upper bound counts exactly two.",
+      "quantifiers": "The lower rank condition explicitly includes one, when there are two endpoint gaps for a single cut.",
+      "scope_and_credit": "Both bounds are stated in Kong's proof of Lemma 2. They are independent of the group and compared separately with the printed display.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "d7364a6162d93c40a0f296ba181104a33ba41c0f4474908fe209159fb451165a",
+  "repository": "lean4human/L4H-20261230-100034-4B52-CountOfTimeTuplesWithShortGap",
+  "reviewer_operation": "site-review-1sNvlFiEOh-PbP28P1VqjMxJk2rOws_V5OFnf5JTPBU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The proof of Lemma 2 identifies time tuples with positive compositions and bounds the number having a gap below the threshold. The Lean target includes the strict endpoint convention, the exact summation bound, its simplification and rank one.",
+  "source_digest": "5b8ca9f05a967fcecd2aea414522b6abff71bdf09307e49071e3c086e9519572",
+  "target_id": "proposition"
+}

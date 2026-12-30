@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "call a time tuple good if each of its $r + 1$ positive gaps, including the first and last, is at least $h$",
+      "id": "good",
+      "lean_fragment": "∃ a ∈ insert 0 (insert n T), ∃ b ∈ insert 0 (insert n T), a < b ∧ b - a < h",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a fixed gap index and a value $1 \\le \\delta < h$",
+      "id": "gap",
+      "lean_fragment": "∑ δ ∈ Finset.Icc 1 (h - 1),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$\\binom{n - \\delta - 1}{r - 1}$ ways, interpreted as zero if infeasible",
+      "id": "choices",
+      "lean_fragment": "(if δ < n then (Nat.choose (n - δ - 1) (r - 1) : ℝ) else 0) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\#\\mathrm{bad} \\le (r + 1) \\sum_{\\delta = 1}^{h - 1} \\binom{n - \\delta - 1}{r - 1}",
+      "id": "union",
+      "lean_fragment": "((levBadTuples n r h).card : ℝ) ≤",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\le (r + 1) r h\\, n^{r - 1}/r!",
+      "id": "closed",
+      "lean_fragment": "((r : ℝ) + 1) * r * h * (n : ℝ) ^ (r - 1) / (Nat.factorial r : ℝ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The bound holds also for $r = 1$",
+      "id": "one",
+      "lean_fragment": "∀ n r h : ℕ, 1 ≤ r →",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-08ca2d03f12aa645a2b956c0191e692f67cf1b1e",
+  "reading": {
+    "en": {
+      "contribution": "The count shows that time tuples with a short gap are rarer than all tuples by a factor of about the gap length over the order. It is the combinatorial half of the error analysis and involves no group or probability.",
+      "credit": "Weiming Kong states and proves this result in the cited preprint. The preprint discloses that the argument was developed with AI research agents and has not been peer reviewed.",
+      "motivation": "Among all ways to choose increasing times before a deadline, how many have two consecutive marks closer than a given distance?",
+      "statement": "Let $n$, $r$ and $h$ be nonnegative integers with $r\\ge1$. A time tuple is a choice of integers $1\\le t_1<\\dots<t_r<n$, and its $r+1$ gaps are $t_1,\\ t_2-t_1,\\ \\dots,\\ t_r-t_{r-1},\\ n-t_r$. Call the tuple bad when some gap is smaller than $h$. Then the number of bad tuples is at most $$(r+1)\\sum_{\\delta=1}^{h-1}\\binom{n-\\delta-1}{r-1}\\le\\frac{(r+1)\\,r\\,h\\,n^{r-1}}{r!},$$ where a term with $\\delta\\ge n$ counts as zero.",
+      "title": "Counting time tuples with a short gap"
+    },
+    "zh": {
+      "contribution": "这一计数说明含短间隔的时刻组在全部时刻组中所占比例约为间隔长度与阶之比。它是误差分析中纯组合的一半，不涉及群和概率。",
+      "credit": "这一结果由 Weiming Kong 在所引预印本中给出并证明。预印本声明论证借助 AI 研究代理完成，尚未经同行评议。",
+      "motivation": "在截止时刻之前选取一组递增时刻的所有方式中，有多少种会出现相邻间隔小于给定长度的情形？",
+      "statement": "设 $n$、$r$、$h$ 为非负整数且 $r\\ge1$。时刻组指一组整数 $1\\le t_1<\\dots<t_r<n$，它的 $r+1$ 个间隔为 $t_1,\\ t_2-t_1,\\ \\dots,\\ t_r-t_{r-1},\\ n-t_r$。若某个间隔小于 $h$，称该时刻组为坏的。则坏时刻组的个数至多为 $$(r+1)\\sum_{\\delta=1}^{h-1}\\binom{n-\\delta-1}{r-1}\\le\\frac{(r+1)\\,r\\,h\\,n^{r-1}}{r!},$$ 其中 $\\delta\\ge n$ 的项记为零。",
+      "title": "含短间隔的时刻组的计数上界"
+    }
+  },
+  "repository": "lean4human/L4H-20261230-100034-4B52-CountOfTimeTuplesWithShortGap",
+  "review_scope": {
+    "boundary_cases": "When the threshold is zero or one no tuple is bad and the sum is empty. When the order is zero or one there are no tuples. Terms whose gap value is at least the order are set to zero, as the source prescribes for infeasible choices. For a single time the binomial coefficient is one.",
+    "correspondence": {
+      "conclusion": "The number of bad tuples is at most the number of gaps times the sum over short gap values of the number of compositions of the remainder, and that sum is at most the printed closed form.",
+      "correspondence": "A time tuple is a set of the given size inside the integers from one to the order minus one. Adjoining zero and the order to the set, a gap below the threshold exists exactly when two distinct marked values differ by less than the threshold, because the smallest difference is attained by consecutive marks. The two printed inequalities are stated as a conjunction.",
+      "definitions": "The set of bad tuples is the family of subsets of the stated size that contain two marks, among the times together with zero and the order, at distance below the threshold.",
+      "hypotheses": "The number of times is at least one. The order and the threshold are arbitrary natural numbers. The specific choices of the edition are not needed.",
+      "reviewer": "site-review-1sNvlFiEOh-PbP28P1VqjMxJk2rOws_V5OFnf5JTPBU",
+      "scope": "Only the count of bad tuples. Its use in estimate (4) is a separate derived point.",
+      "source_statement": "Let $n$, $r$ and $h$ be nonnegative integers with $r\\ge1$. A time tuple is a choice of integers $1\\le t_1<\\dots<t_r<n$, and its $r+1$ gaps are $t_1,\\ t_2-t_1,\\ \\dots,\\ t_r-t_{r-1},\\ n-t_r$. Call the tuple bad when some gap is smaller than $h$. Then the number of bad tuples is at most $$(r+1)\\sum_{\\delta=1}^{h-1}\\binom{n-\\delta-1}{r-1}\\le\\frac{(r+1)\\,r\\,h\\,n^{r-1}}{r!},$$ where a term with $\\delta\\ge n$ counts as zero."
+    },
+    "dependencies": "Mathlib finite sets of natural numbers, subsets of fixed size, binomial coefficients, factorials and real arithmetic.",
+    "domains": "Natural numbers for the order, the number of times and the threshold, with the count compared as real numbers.",
+    "nonvacuity": "For order five, two times and threshold two, the tuple of times one and two is bad because its first gap is one.",
+    "preparer": "site-publication-08ca2d03f12aa645a2b956c0191e692f67cf1b1e",
+    "reviewer": "site-review-1sNvlFiEOh-PbP28P1VqjMxJk2rOws_V5OFnf5JTPBU",
+    "source_sha256": "5b8ca9f05a967fcecd2aea414522b6abff71bdf09307e49071e3c086e9519572",
+    "target_digest": "e89dcf185f3eab65971a206dbf89462ad789e0ea218d53f01a81a3284829af24"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Weiming Kong"
+    ],
+    "locator": "Section 3 Quantitative inclusion-exclusion, page 3, proof of Lemma 2, display after A union bound gives, bounding the number of bad time tuples",
+    "path": "README.md",
+    "prior_credit": "Weiming Kong states and proves this result in the cited preprint. The preprint discloses that the argument was developed with AI research agents and has not been peer reviewed.",
+    "revision": "08ca2d03f12aa645a2b956c0191e692f67cf1b1e",
+    "sha256": "5b8ca9f05a967fcecd2aea414522b6abff71bdf09307e49071e3c086e9519572"
+  },
+  "source_digest": "5b8ca9f05a967fcecd2aea414522b6abff71bdf09307e49071e3c086e9519572",
+  "sources": {
+    "README.md": {
+      "sha256": "5b8ca9f05a967fcecd2aea414522b6abff71bdf09307e49071e3c086e9519572"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\ndef levBadTuples (n r h : ℕ) : Finset (Finset ℕ) :=\n  ((Finset.Icc 1 (n - 1)).powersetCard r).filter fun T =>\n    ∃ a ∈ insert 0 (insert n T), ∃ b ∈ insert 0 (insert n T), a < b ∧ b - a < h\n\ndef wishpool_target_prop : Prop :=\n  ∀ n r h : ℕ, 1 ≤ r →\n    ((levBadTuples n r h).card : ℝ) ≤\n      ((r : ℝ) + 1) * ∑ δ ∈ Finset.Icc 1 (h - 1),\n        (if δ < n then (Nat.choose (n - δ - 1) (r - 1) : ℝ) else 0) ∧\n    ((r : ℝ) + 1) * ∑ δ ∈ Finset.Icc 1 (h - 1),\n        (if δ < n then (Nat.choose (n - δ - 1) (r - 1) : ℝ) else 0) ≤\n      ((r : ℝ) + 1) * r * h * (n : ℝ) ^ (r - 1) / (Nat.factorial r : ℝ)\n",
+    "state": "preparing",
+    "target_digest": "e89dcf185f3eab65971a206dbf89462ad789e0ea218d53f01a81a3284829af24"
+  },
+  "target_id": "proposition"
+}
