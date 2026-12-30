@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "written-result",
-      "state": "preparing",
-      "target_digest": "e89dcf185f3eab65971a206dbf89462ad789e0ea218d53f01a81a3284829af24",
-      "source": {
-        "revision": "08ca2d03f12aa645a2b956c0191e692f67cf1b1e",
-        "path": "README.md",
-        "sha256": "5b8ca9f05a967fcecd2aea414522b6abff71bdf09307e49071e3c086e9519572",
-        "authors": [
-          "Weiming Kong"
-        ],
-        "locator": "Section 3 Quantitative inclusion-exclusion, page 3, proof of Lemma 2, display after A union bound gives, bounding the number of bad time tuples",
-        "prior_credit": "Weiming Kong states and proves this result in the cited preprint. The preprint discloses that the argument was developed with AI research agents and has not been peer reviewed."
-      },
       "reading": {
         "en": {
           "statement": "Let $n$, $r$ and $h$ be nonnegative integers with $r\\ge1$. A time tuple is a choice of integers $1\\le t_1<\\dots<t_r<n$, and its $r+1$ gaps are $t_1,\\ t_2-t_1,\\ \\dots,\\ t_r-t_{r-1},\\ n-t_r$. Call the tuple bad when some gap is smaller than $h$. Then the number of bad tuples is at most $$(r+1)\\sum_{\\delta=1}^{h-1}\\binom{n-\\delta-1}{r-1}\\le\\frac{(r+1)\\,r\\,h\\,n^{r-1}}{r!},$$ where a term with $\\delta\\ge n$ counts as zero.",
@@ -35,7 +23,43 @@
           "title": "含短间隔的时刻组的计数上界",
           "value": "这一计数说明含短间隔的时刻组在全部时刻组中所占比例约为间隔长度与阶之比。它是误差分析中纯组合的一半，不涉及群和概率。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "When the threshold is zero or one no tuple is bad and the sum is empty. When the order is zero or one there are no tuples. Terms whose gap value is at least the order are set to zero, as the source prescribes for infeasible choices. For a single time the binomial coefficient is one.",
+        "correspondence": {
+          "conclusion": "The number of bad tuples is at most the number of gaps times the sum over short gap values of the number of compositions of the remainder, and that sum is at most the printed closed form.",
+          "correspondence": "A time tuple is a set of the given size inside the integers from one to the order minus one. Adjoining zero and the order to the set, a gap below the threshold exists exactly when two distinct marked values differ by less than the threshold, because the smallest difference is attained by consecutive marks. The two printed inequalities are stated as a conjunction.",
+          "definitions": "The set of bad tuples is the family of subsets of the stated size that contain two marks, among the times together with zero and the order, at distance below the threshold.",
+          "hypotheses": "The number of times is at least one. The order and the threshold are arbitrary natural numbers. The specific choices of the edition are not needed.",
+          "reviewer": "site-review-1sNvlFiEOh-PbP28P1VqjMxJk2rOws_V5OFnf5JTPBU",
+          "scope": "Only the count of bad tuples. Its use in estimate (4) is a separate derived point.",
+          "source_statement": "Let $n$, $r$ and $h$ be nonnegative integers with $r\\ge1$. A time tuple is a choice of integers $1\\le t_1<\\dots<t_r<n$, and its $r+1$ gaps are $t_1,\\ t_2-t_1,\\ \\dots,\\ t_r-t_{r-1},\\ n-t_r$. Call the tuple bad when some gap is smaller than $h$. Then the number of bad tuples is at most $$(r+1)\\sum_{\\delta=1}^{h-1}\\binom{n-\\delta-1}{r-1}\\le\\frac{(r+1)\\,r\\,h\\,n^{r-1}}{r!},$$ where a term with $\\delta\\ge n$ counts as zero."
+        },
+        "dependencies": "Mathlib finite sets of natural numbers, subsets of fixed size, binomial coefficients, factorials and real arithmetic.",
+        "domains": "Natural numbers for the order, the number of times and the threshold, with the count compared as real numbers.",
+        "evidence": {
+          "audit_sha256": "1ac8c38f6b5b0b4422b54735d8f644404c5be1b35f5cb815fba78b79e7f2d128",
+          "owner_pull_request": 1,
+          "proposal_sha256": "d7364a6162d93c40a0f296ba181104a33ba41c0f4474908fe209159fb451165a"
+        },
+        "nonvacuity": "For order five, two times and threshold two, the tuple of times one and two is bad because its first gap is one.",
+        "preparer": "site-publication-08ca2d03f12aa645a2b956c0191e692f67cf1b1e",
+        "reviewer": "site-review-1sNvlFiEOh-PbP28P1VqjMxJk2rOws_V5OFnf5JTPBU",
+        "source_sha256": "5b8ca9f05a967fcecd2aea414522b6abff71bdf09307e49071e3c086e9519572",
+        "target_digest": "e89dcf185f3eab65971a206dbf89462ad789e0ea218d53f01a81a3284829af24"
+      },
+      "source": {
+        "authors": [
+          "Weiming Kong"
+        ],
+        "locator": "Section 3 Quantitative inclusion-exclusion, page 3, proof of Lemma 2, display after A union bound gives, bounding the number of bad time tuples",
+        "path": "README.md",
+        "prior_credit": "Weiming Kong states and proves this result in the cited preprint. The preprint discloses that the argument was developed with AI research agents and has not been peer reviewed.",
+        "revision": "08ca2d03f12aa645a2b956c0191e692f67cf1b1e",
+        "sha256": "5b8ca9f05a967fcecd2aea414522b6abff71bdf09307e49071e3c086e9519572"
+      },
+      "state": "ready",
+      "target_digest": "e89dcf185f3eab65971a206dbf89462ad789e0ea218d53f01a81a3284829af24"
     }
   }
 }
